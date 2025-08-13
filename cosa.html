@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>PolPen | Naples, Italy RP</title>
+  <style>
+    .barra-sezioni {
+      background-color: #2e3a99;
+      padding: 10px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .tab-button {
+      background-color: white;
+      color: #191970;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #logout-btn {
+      display: none;
+      margin-left: auto;
+      margin-right: 20px;
+      background-color: red;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .barra-menu {
+      background-color: #2e338f;
+      padding: 10px
+    }
+
+    .barra-menu button {
+      margin-right: 0px;
+      padding: 10px 20px;
+      font-weight: bold;
+      background-color: #191970;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .sezione {
+      display: none;
+    }
+
+    .sezione.attiva {
+      display: block;
+    }
+        .barra-blu {
+      width: 100%;
+      height: 50px; /* 5px + 6px + spazio per il testo */
+      background-color: #191970;
+      color: white;
+      display: flex;
+      align-items: center;     /* Centra verticalmente */
+      padding-left: 10px;      /* Spazio a sinistra per il testo */
+      font-size: 16px;
+      font-weight: bold;
+    }
+.barra-chiara {
+  width: 100%;
+  background-color: #2e3a99; /* barra un po' chiara */
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 0px 0;
+}
+
+.btn-selezione {
+  background-color: transparent;
+  border: none;
+  font-size: 16px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-selezione:hover,
+.btn-selezione:focus {
+  background-color: #99bbff;
+  outline: none;
+}
+    .titolo-sezione {
+  text-align: left;
+  margin-left: 20px;
+  font-size: 26px;
+  color: black; /* lo stesso blu usato sopra, se vuoi coerenza */
+  text-decoration: underline;
+}
+
+.blocco-contenuto {
+  display: flex;
+  align-items: center;     /* centro verticale tra testo e immagine */
+  gap: 20px;
+  width: 100%;
+  padding-left: 20px;      /* spazio a sinistra del testo */
+  box-sizing: border-box;
+}
+
+.immagine-lato {
+  width: 400px;
+  height: auto;
+  border-radius: 8px;
+  border: 2px solid #191970; /* bordo blu scuro */
+}
+
+.paragrafo-blu {
+  font-size: 16px;
+  color: black;
+  text-align: left;
+  margin: 0;
+  max-width: 600px;
+}
+    .h4reparti {
+      margin-left: 20px;
+      text-decoration: underline;
+    }
+    .barra-sezioni {
+  background-color: #2e338f;
+  padding: 5px;
+  text-align: center;
+  width: 100%;
+}
+
+.bottoni-centrati {
+  display: inline-block;
+}
+
+.barra-menu button {
+  margin: 0 10px;
+  padding: 10px 20px;
+  font-weight: bold;
+  background-color: #191970;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.barra-menu button:hover {
+  background-color: #00008b; /* Colore più scuro al passaggio del mouse */
+}
+      .btn-concorsi {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #191970;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  .btn-concorsi:hover {
+    background-color: #2b2ba0; /* Colore più chiaro al passaggio del mouse */
+  }
+#pp-login-container {
+    background-color: white;
+    padding: 30px 40px;
+    border: 2px solid #191970;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(25,25,112,0.3);
+    width: 320px;
+    font-family: Arial, sans-serif;
+    margin: 40px auto; /* centra orizzontalmente */
+  }
+
+  #pp-login-container h2 {
+    color: #191970;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  #pp-login-container label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #191970;
+  }
+
+  #pp-login-container input[type="text"],
+  #pp-login-container input[type="password"] {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 5px;
+    border: 1.5px solid #191970;
+    border-radius: 5px;
+    font-size: 16px;
+  }
+
+  #pp-login-container button {
+    margin-top: 20px;
+    width: 100%;
+    background-color: #191970;
+    color: white;
+    padding: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  #pp-login-container button:hover {
+    background-color: #0f1448;
+  }
+
+  #pp-message {
+    margin-top: 15px;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  #pp-message.success {
+    color: green;
+  }
+
+  #pp-message.error {
+    color: red;
+  }
+    #logout-btn:hover {
+  background-color: #e74c3c; /* rosso leggermente più chiaro al passaggio del mouse */
+}
+
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: white;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    html {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+  </style>
+</head>
+<body>
+<div class="barra-blu" style="display: flex; justify-content: space-between; align-items: center; background-color: #191970; color: white; font-weight: bold;"
+  
+  <!-- Sinistra: icona + testo -->
+  <div style="display: flex; align-items: center;">
+    <svg width="20" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 10px;">
+      <path d="M32 2C32 2 4 8 4 22C4 44 32 62 32 62C32 62 60 44 60 22C60 8 32 2 32 2Z" stroke="white" stroke-width="2" fill="none"/>
+    </svg>
+    | Concorsi PP - Naples Italy
+    <!-- Pulsante Logout (inizialmente nascosto) -->
+  </div>
+<button id="accesso-funzionari-btn" onclick="apriAccesso()" style="
+  background-color: #191960;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+">
+  Accesso Funzionari
+</button>
+ <button id="logout-btn" onclick="logout()" style="
+  display: none;
+  margin-left: auto;
+  margin-right: 20px;
+  background-color: #c0392b; /* rosso acceso */
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+">
+  Logout
+</button>
+</div>
+<!-- Barra di navigazione -->
+<div class="barra-sezioni" style="
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 5px;
+  background-color: #2e3a99;
+">
+  <button class="tab-button" onclick="mostraSezione('home')">Home</button>
+  <button class="tab-button" onclick="mostraSezione('concorsi')">Concorsi</button>
+  <button class="tab-button" onclick="mostraSezione('news')">News</button>
+  <button id="funzionari-btn" class="tab-button" onclick="mostraSezione('funzionari')" style="display: none;">Funzionari</button>
+  <button id="logout-btn" onclick="logout()" style="
+    display: none;
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+  ">Logout</button>
+</div>
+
+<!-- Modale accesso -->
+<div id="modale-accesso" style="
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+">
+  <div style="
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 320px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  ">
+    <span onclick="chiudiAccesso()" style="
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: bold;
+      color: #191970;
+    ">&times;</span>
+
+    <h2 style="color: #191970; margin-bottom: 20px;">Accesso Funzionari</h2>
+
+    <input id="accesso-utente" type="text" placeholder="Nome utente" style="
+      width: 90%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1.5px solid #191970;
+      border-radius: 5px;
+      font-size: 14px;
+    ">
+
+    <input id="accesso-password" type="password" placeholder="Password" style="
+      width: 90%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1.5px solid #191970;
+      border-radius: 5px;
+      font-size: 14px;
+    ">
+
+    <button onclick="verificaAccesso()" style="
+      background-color: #191970;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+      font-size: 16px;
+    ">
+      Accedi
+    </button>
+
+    <div id="accesso-messaggio" style="
+      margin-top: 15px;
+      font-size: 14px;
+      font-weight: bold;
+    "></div>
+  </div>
+</div>
+
+<!-- Modal Aggiungi News -->
+<div id="news-modal" style="
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+">
+  <div style="
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 500px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    text-align: center;
+    position: relative;
+  ">
+    <span onclick="chiudiNewsModal()" style="
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: bold;
+      color: #191970;
+    ">&times;</span>
+
+    <h2 style="color: #191970; margin-bottom: 20px;">Aggiungi News</h2>
+    
+    <input id="titolo-news" type="text" placeholder="Titolo news" style="
+      width: 90%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1.5px solid #191970;
+      border-radius: 5px;
+      font-size: 14px;
+    ">
+
+    <input id="immagine-news" type="text" placeholder="URL immagine (opzionale)" style="
+      width: 90%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1.5px solid #191970;
+      border-radius: 5px;
+      font-size: 14px;
+    ">
+    
+    <textarea id="testo-news" placeholder="Inserisci il testo della news..." style="
+      width: 90%;
+      height: 150px;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1.5px solid #191970;
+      border-radius: 5px;
+      font-size: 14px;
+      resize: vertical;
+    "></textarea>
+
+    <button onclick="salvaNews()" style="
+      background-color: #191970;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+      font-size: 16px;
+    ">
+      Pubblica News
+    </button>
+  </div>
+</div>
+
+<!-- Sezioni (placeholder) -->
+<div id="home" style="padding: 20px;"> 
+  <div style="text-align: left;">
+  <h2 class="titolo-sezione">Chi siamo?</h2>
+</div>
+<div class="blocco-contenuto">
+  <p class="paragrafo-blu">
+    La <b>Pol. Pen.</b> di Naples, Italy è il corpo che si occupa principalmente della gestione, della sicurezza e del controllo interno della Casa Circondariale "Giuseppe Salvia". Il personale è impegnato quotidianamente nel garantire l'ordine, nel gestire i detenuti e nel collaborare con le autorità giudiziarie per assicurare il rispetto delle leggi e dei diritti all'interno dell’istituto.
+  </p>
+  <img src="https://i.postimg.cc/Fs61VMkS/biso1.png" alt="Stemma Polizia Penitenziaria" class="immagine-lato">
+</div>
+ <div style="text-align: left;">
+ <div id="sezione-dirigenti">
+  <h2 class="titolo-sezione">I Dirigenti</h2>
+
+  <div style="display: flex; gap: 30px; margin: 50px;">
+    <!-- Blocco sinistra -->
+    <div class="dirigente" data-id="0" style="width: 200px;">
+      <div style="text-align: center;">
+        <img src="https://i.postimg.cc/XY7LHwyR/spummo.png" class="img-dirigente" style="width: 100%; height: 300px; object-fit: cover; border-radius: 10px; border: 2px solid #191970;">
+      </div>
+      <p class="nome-dirigente" style="font-weight: bold; color: black; margin-top: 10px;">Dirigente Generale - Puminaitor</p>
+    </div>
+
+    <!-- Blocco centro -->
+    <div class="dirigente" data-id="1" style="width: 200px;">
+      <div style="text-align: center;">
+        <img src="https://i.postimg.cc/Df9cT94P/lucio2.png" class="img-dirigente" style="width: 100%; height: 300px; object-fit: cover; border-radius: 10px; border: 2px solid #191970;">
+      </div>
+      <p class="nome-dirigente" style="font-weight: bold; color: black; margin-top: 10px;">Dirigente Superiore - GXLUCIO1048</p>
+    </div>
+
+    <!-- Blocco destra -->
+    <div class="dirigente" data-id="2" style="width: 200px;">
+      <div style="text-align: center;">
+        <img src="https://via.placeholder.com/200x300" class="img-dirigente" style="width: 100%; height: 300px; object-fit: cover; border-radius: 10px; border: 2px solid #191970;">
+      </div>
+      <p class="nome-dirigente" style="font-weight: bold; color: black; margin-top: 10px;">Nuovo Dirigente</p>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin-top: 20px;">
+    <button id="salva-dirigenti-btn" style="display:none; background-color:#191970; color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; font-weight:bold;" onclick="salvaModificheDirigenti()">Salva Modifiche</button>
+  </div>
+</div>
+  
+    <div style="text-align: left;">
+  <h2 class="titolo-sezione">I Reparti</h2>      
+<h3 class="h4reparti">Reparti Primari</h3>
+      <p style="margin-left: 20px;"> <b> Nucleo Traduzioni e Piantonamenti</b> - Comandante: Comm. Capo SimbaIlGatto</p>
+      <p style="margin-left: 20px;"> <b> Servizio di Polizia Stradale</b> - Comandante: Comm. Capo gxadri099</p>
+ <h3 class="h4reparti">Reparti Secondari</h3>
+      <p style="margin-left: 20px;"><b>Gruppo Operativo Mobile</b> - Comandante: Isp. GuNtErrr33</p>
+      <p style="margin-left: 20px;"><b>Nucleo Investigativo Centrale</b> - Comandante: Isp. 21Verow</p>
+      <p style="margin-left: 20px;"><b>Ufficio Risorse Umane</b> - Comandante: Comm. Miky6108</p>
+      <p style="margin-left: 20px;"><b>Reparto Sanitario ed Infermieristico Penitenziario</b> - Comandante: Comm. Miky6108</p>
+      <p style="margin-left: 20px;"><b>Gruppo d'Intervento Operativo</b> - Comandante: Dir. Gen. Puminaitor</p>
+      <p style="margin-left: 20px;"><b>Ufficio per la Sicurezza Personale e per la Vigilanza</b> - Comandante: Dir. Agg. Matthew19983</p>
+      <d style="display: flex; gap: 30px; margin-top: 40px; margin-left: 20px; justify-content: center;">
+  <!-- Prima immagine -->
+  <img src="https://i.postimg.cc/y8rR5kDf/nic.png" alt="Immagine 1" style="width: 500px; height: 300px; border-radius: 10px; border: 2px solid #191970;">
+
+  <!-- Seconda immagine -->
+  <img src="https://i.postimg.cc/fbNV1mwf/npt.png" alt="Immagine 2" style="width: 500px; height: 300px; border-radius: 10px; border: 2px solid #191970;">
+        
+  <img src="https://i.postimg.cc/J0ky9qBK/ziogil.png" alt="Immagine 3" style="width: 500px; height: 300px; border-radius: 10px; border: 2px solid #191970;">
+</div>
+      </div>
+    </div>
+<div id="news" style="display: none; padding: 20px;">  
+ <div style="display: flex; justify-content: left;">
+  <h2 class="titolo-sezione">Notizie del Corpo</h2>
+</div>
+    <div style="display: flex; justify-content: left; margin-left: 20px; ">
+      <p> In questo canale verranno pubblicate tutte le ultime notizie del corpo, come per esempio promozioni importanti, eventi o dichiarazioni. </p>
+   </div>
+    <p style="color: gray; margin-left: 20px; margin-top: 10px;">
+  Nessuna notizia al momento disponibile
+</p>
+     </div>
+    
+<div id="funzionari" class="tab-content" style="display: none;">
+  <div style="text-align: left;">
+  <h2 class="titolo-sezione">Sezione Funzionari</h2>
+</div>
+<div style="text-align: left; margin-top: 10px;">
+ <button id="modifica-dirigenti-btn" style="
+    background-color: #191970;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+                                            margin-left: 20px;
+  "
+  onmouseover="this.style.backgroundColor='#3a4dbf';"
+  onmouseout="this.style.backgroundColor='#191970';"
+  onclick="vaiAHomeModificaDirigenti()">Modifica Dirigenti</button>       
+  
+</div>
+
+
+ 
+  <p style="margin-left: 20px;">Questo pulsante serve per modificare la scheda home, sezione "Dirigenti".</p>
+  
+  <button id="modifica-reparti-btn" style="
+    background-color: #191970;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    margin-left: 20px;
+    margin-top: 10px;
+  "
+  onmouseover="this.style.backgroundColor='#3a4dbf';"
+  onmouseout="this.style.backgroundColor='#191970';"
+  onclick="vaiAHomeModificaReparti()">Modifica Reparti</button>
+  
+  <p style="margin-left: 20px;">Questo pulsante serve per modificare la scheda home, sezione "Reparti".</p>
+  
+  <button id="crea-account-btn" style="
+    background-color: #191970;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    margin-left: 20px;
+    margin-top: 10px;
+  "
+  onmouseover="this.style.backgroundColor='#3a4dbf';"
+  onmouseout="this.style.backgroundColor='#191970';"
+  onclick="creaAccount()">Crea Account</button>
+
+  <button id="elimina-account-btn" style="
+    background-color: #c0392b;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    margin-left: 10px;
+    margin-top: 10px;
+  "
+  onmouseover="this.style.backgroundColor='#e74c3c';"
+  onmouseout="this.style.backgroundColor='#c0392b';"
+  onclick="eliminaAccount()">Elimina Account</button>
+  
+  <p style="margin-left: 20px;">Questo pulsante serve per creare un account Funzionari.</p>
+  
+  <button id="modifica-news-btn" style="
+    background-color: #191970;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin-left: 20px;
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  "
+  onmouseover="this.style.backgroundColor='#2e3a99'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 8px rgba(25, 25, 112, 0.3)'"
+  onmouseout="this.style.backgroundColor='#191970'; this.style.transform='translateY(0)'; this.style.boxShadow='none'"
+  onclick="apriNewsModal()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" viewBox="0 0 16 16" style="margin-right: 5px;">
+      <path d="M12.854.146a.5.5 0 0 0-.707 0L10.5 1.793 14.207 5.5l1.647-1.646a.5.5 0 0 0 0-.708l-3-3zm.646 6.061L9.793 2.5 3.293 9H3.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.207l6.5-6.5zm-7.468 7.468A.5.5 0 0 1 6 13.5V13h-.5a.5.5 0 0 1-.5-.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.5-.5V10h-.5a.5.5 0 0 1-.175-.032l-.179.178a.5.5 0 0 0-.11.168l-2 5a.5.5 0 0 0 .65.65l5-2a.5.5 0 0 0 .168-.11l.178-.178z"/>
+    </svg>
+    Modifica News
+  </button>
+
+  <button id="elimina-news-btn" style="
+    background-color: #c0392b;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    margin-left: 10px;
+    margin-top: 10px;
+  "
+  onmouseover="this.style.backgroundColor='#e74c3c';"
+  onmouseout="this.style.backgroundColor='#c0392b';"
+  onclick="eliminaNews()">Elimina News</button>
+
+  <p style="margin-left: 20px;">Questi pulsanti servono per modificare la sezione News.</p>
+
+  <button id="modifica-concorsi-btn" style="
+    background-color: #191970;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    margin-left: 20px;
+    margin-top: 10px;
+  "
+  onmouseover="this.style.backgroundColor='#3a4dbf';"
+  onmouseout="this.style.backgroundColor='#191970';"
+  onclick="modificaConcorsi()">Aggiungi Concorsi</button>
+
+  <button id="modifica-concorso-attivo-btn" style="
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    margin-left: 10px;
+    margin-top: 10px;
+  "
+  onmouseover="this.style.backgroundColor='#2ecc71';"
+  onmouseout="this.style.backgroundColor='#27ae60';"
+  onclick="modificaConcorsoAttivo()">Modifica Concorso Attivo</button>
+
+  <button id="elimina-concorsi-btn" style="
+    background-color: #c0392b;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    margin-left: 10px;
+    margin-top: 10px;
+  "
+  onmouseover="this.style.backgroundColor='#e74c3c';"
+  onmouseout="this.style.backgroundColor='#c0392b';"
+  onclick="eliminaConcorsi()">Elimina Concorsi</button>
+
+  <p style="margin-left: 20px;">Questi pulsanti servono per modificare la sezione Concorsi.</p>
+
+  <div id="crea-account-messaggio" style="margin-left: 20px; color: red; font-weight: bold;"></div>
+
+  <!-- Modal per creazione account -->
+  <div id="crea-account-modal" style="
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  ">
+    <div style="
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 320px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      text-align: center;
+      position: relative;
+    ">
+      <span onclick="chiudiCreaAccountModal()" style="
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        cursor: pointer;
+        font-size: 20px;
+        font-weight: bold;
+        color: #191970;
+      ">&times;</span>
+
+      <h2 style="color: #191970; margin-bottom: 20px;">Crea Account Funzionario</h2>
+
+      <input id="nuovo-utente" type="text" placeholder="Nome utente" style="
+        width: 90%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1.5px solid #191970;
+        border-radius: 5px;
+        font-size: 14px;
+      ">
+
+      <input id="nuova-password" type="password" placeholder="Password" style="
+        width: 90%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1.5px solid #191970;
+        border-radius: 5px;
+        font-size: 14px;
+      ">
+
+      <input id="qualifica" type="text" placeholder="Qualifica (es: Commissario)" style="
+        width: 90%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1.5px solid #191970;
+        border-radius: 5px;
+        font-size: 14px;
+      ">
+
+      <button onclick="confermaCreaAccount()" style="
+        background-color: #191970;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        width: 100%;
+        font-size: 16px;
+      ">
+        Crea Account
+      </button>
+
+      <div id="crea-account-modal-messaggio" style="
+        margin-top: 15px;
+        font-size: 14px;
+        font-weight: bold;
+      "></div>
+    </div>
+  </div>
+</div>
+<div id="concorsi" style="display: none; padding: 20px;"><div style="display: flex; justify-content: center;">
+  <h2 class="titolo-sezione">Concorsi Pubblici</h2>
+</div>
+  <p style="text-align: center;">
+  In questa pagina verranno pubblicati i concorsi pubblici per entrare come Allievo Agente all'interno del Corpo della Pol. Pen. di Naples, Italy.
+</p>
+
+<div style="display: flex; justify-content: center; margin-top: 20px;">
+  <button class="btn-concorsi" onclick="apriConcorsiModal()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" viewBox="0 0 16 16">
+      <path d="M8 0c-.628 0-1.572.25-2.5.684C4.015 1.262 2.902 1.977 2.1 2.6c-.41.324-.775.666-1.075 1.007C.368 4.262 0 4.79 0 5.25v.406c0 4.873 2.688 8.416 7.555 9.93a.995.995 0 0 0 .89 0C13.313 14.072 16 10.53 16 5.656V5.25c0-.46-.368-.988-1.025-1.643a8.117 8.117 0 0 0-1.075-1.007c-.802-.623-1.915-1.338-3.4-1.916C9.572.25 8.628 0 8 0z"/>
+    </svg>
+    Concorsi
+  </button>
+</div>
+    <div style="display: flex; justify-content: center; margin-top: 10px;">
+  <h3 style="text-align: center;">Procedure di partecipazione</h3>
+    </div>
+   <div style="
+  background-color: #5a6bdc;   /* Blu un po' più chiaro */
+  margin: 30px;   
+  border: Solid #191970;             
+  padding: 20px;
+  border-radius: 12px;
+  color: white;
+  height: 160px;
+">
+     <p><b>1. Scegliere il Concorso da fare:</b>
+       Scegliere il concorso alla quale si vuole partecipare e aprirlo.
+     </p>
+      <p><b>2. Svolgere il Concorso:</b>
+       Compilare il concorso rispondento a tutte le domande di esso.
+     </p>
+      <p><b>3. Controllare lo stato della candidatura:</b>
+      Controllare il proprio avanzamento nel tracker.
+     </p>
+</div>
+    
+  </div>
+<div id="funzionari" style="display: none; padding: 20px;">
+ <div style="text-align: left;">
+  <h2 class="titolo-sezione">Chi siamo?</h2>
+</div>
+  </div>
+
+
+<!-- Modal Concorsi -->
+<div id="concorsi-modal" style="
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+">
+  <div style="
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 500px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    text-align: center;
+    position: relative;
+  ">
+    <span onclick="chiudiConcorsiModal()" style="
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: bold;
+      color: #191970;
+    ">&times;</span>
+
+    <h2 style="color: #191970; margin-bottom: 20px;">Aggiungi Concorso</h2>
+    
+    <input id="titolo-concorso" type="text" placeholder="Titolo concorso" style="
+      width: 90%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1.5px solid #191970;
+      border-radius: 5px;
+      font-size: 14px;
+    ">
+
+    <input id="link-concorso" type="text" placeholder="Link al concorso" style="
+      width: 90%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1.5px solid #191970;
+      border-radius: 5px;
+      font-size: 14px;
+    ">
+
+    <input id="immagine-concorso" type="text" placeholder="URL immagine (opzionale)" style="
+      width: 90%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1.5px solid #191970;
+      border-radius: 5px;
+      font-size: 14px;
+    ">
+    
+    <textarea id="descrizione-concorso" placeholder="Inserisci la descrizione del concorso..." style="
+      width: 90%;
+      height: 150px;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1.5px solid #191970;
+      border-radius: 5px;
+      font-size: 14px;
+      resize: vertical;
+    "></textarea>
+
+    <button onclick="salvaConcorso()" style="
+      background-color: #191970;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+      font-size: 16px;
+    ">
+      Pubblica Concorso
+    </button>
+  </div>
+</div>
+
+<div style="
+  width: 100%;
+  background-color: #f0f0f0;
+  padding: 20px 0;
+  margin-top: 20px;
+">
+  <div style="max-width: 1000px; margin: auto; padding: 20px; border: 2px solid #191970; background-color: #f8f8f8;">
+    <h3 style="text-align: center; color: #191970; margin-top: 0;">AVVISO IMPORTANTE</h3>
+    <p style="font-size: 14px; color: #333; text-align: justify;">
+      Il presente sito web è stato creato esclusivamente a scopo ludico e ricreativo, nell'ambito di un gioco di ruolo (RolePlay). Le informazioni contenute nel sito non riflettono in alcun modo la realtà e non sono da intendersi come riferimenti ufficiali o legali. Questo sito non è associato a nessuna istituzione, ente o autorità governativa, e non ha alcun valore legale o ufficiale. Tutti i contenuti, le immagini, i testi e i riferimenti presenti nel sito sono frutto di fantasia e non devono essere considerati veri o attendibili. Ogni somiglianza con eventi, persone, luoghi o enti reali è puramente casuale. L'accesso e l'utilizzo del sito sono destinati esclusivamente a scopi di intrattenimento. L'amministrazione del sito non si assume alcuna responsabilità per danni, perdite o inconvenienti derivanti dall'uso delle informazioni presenti nel sito. L'utente è tenuto a utilizzare il sito in modo responsabile e nel rispetto delle regole.
+    </p>
+  </div>
+
+  <footer style="
+    text-align: center;
+    padding: 10px;
+    margin-top: 20px;
+    color: white;
+    background-color: #191970;
+    font-size: 14px;
+    position: relative;
+    z-index: 1001;
+  ">
+    © 2025 - ROBLOX - Naples, Italy. - RolePlay
+  </footer>
+<script>
+  function apriConcorsiModal() {
+    const concorsi = JSON.parse(localStorage.getItem('pp-concorsi') || '[]');
+    const modal = document.getElementById("concorsi-modal");
+    const loggato = localStorage.getItem("utenteLoggato") === "true";
+    
+    if (concorsi.length > 0) {
+      // Show the concorsi list
+      aggiornaSezioneConcorsi();
+      mostraSezione('concorsi');
+    } else if (loggato) {
+      // Show the modal to add new concorso only if logged in
+      modal.style.display = "flex";
+    } else {
+      // Just show empty concorsi section if not logged in
+      aggiornaSezioneConcorsi();
+      mostraSezione('concorsi');
+    }
+  }
+
+  function chiudiConcorsiModal() {
+    document.getElementById("concorsi-modal").style.display = "none";
+  }
+
+  function mostraSezione(sezione) {
+    const sezioni = ["home", "news", "concorsi", "funzionari"];
+    sezioni.forEach(id => {
+      document.getElementById(id).style.display = (id === sezione) ? "block" : "none";
+    });
+  }
+
+  function apriAccesso() {
+    document.getElementById("modale-accesso").style.display = "flex";
+  }
+
+  function chiudiAccesso() {
+    document.getElementById("modale-accesso").style.display = "none";
+  }
+
+function verificaAccesso() {
+  const utente = document.getElementById('accesso-utente').value;
+  const password = document.getElementById('accesso-password').value;
+  
+  // Verifica che gli account esistano nel localStorage
+  let accounts = [];
+  try {
+    accounts = JSON.parse(localStorage.getItem('funzionariAccounts') || '[]');
+    if (!Array.isArray(accounts)) {
+      accounts = [];
+    }
+  } catch (e) {
+    console.error("Errore nel caricamento degli account:", e);
+    accounts = [];
+  }
+  
+  // Verifica credenziali
+  const accountValido = accounts.find(acc => 
+    acc.username === utente && acc.password === password
+  );
+
+  if (accountValido) {
+    localStorage.setItem("utenteLoggato", "true");
+    localStorage.setItem("currentUser", JSON.stringify({
+      username: utente,
+      qualifica: accountValido.qualifica
+    }));
+    
+    document.getElementById('modale-accesso').style.display = 'none';
+    document.getElementById('logout-btn').style.display = 'inline-block';
+    document.getElementById('funzionari-btn').style.display = 'inline-block';
+    document.getElementById('accesso-funzionari-btn').style.display = 'none';
+    aggiornaPulsanteStato();
+    
+    // Pulisci i campi del form
+    document.getElementById('accesso-utente').value = '';
+    document.getElementById('accesso-password').value = '';
+  } else {
+    document.getElementById('accesso-messaggio').textContent = "Credenziali errate.";
+    document.getElementById('accesso-messaggio').style.color = "red";
+  }
+}
+
+
+  function logout() {
+    localStorage.removeItem("utenteLoggato");
+    document.getElementById("logout-btn").style.display = "none";
+    document.getElementById("pulsante-accesso").style.display = "inline-block";
+    document.getElementById("funzionari-btn").style.display = "none";
+    mostraSezione("home");
+  }
+
+  window.onload = function () {
+    // Verifica se l'utente è loggato
+    const loggato = localStorage.getItem("utenteLoggato");
+    const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+    
+    // Verifica che l'account esista ancora
+    if (loggato === "true" && currentUser) {
+      const accounts = JSON.parse(localStorage.getItem('funzionariAccounts') || '[]');
+      const accountEsiste = accounts.some(acc => 
+        acc.username === currentUser.username && 
+        acc.password === currentUser.password
+      );
+      
+      if (accountEsiste) {
+        document.getElementById('funzionari-btn').style.display = 'inline-block';
+        document.getElementById('logout-btn').style.display = 'inline-block';
+        document.getElementById('accesso-funzionari-btn').style.display = 'none';
+      } else {
+        // Se l'account non esiste più, fai il logout
+        localStorage.removeItem("utenteLoggato");
+        localStorage.removeItem("currentUser");
+      }
+    }
+  };
+</script>
+<script>
+  function logout() {
+    // Rimuove le credenziali dal localStorage
+    localStorage.removeItem('funzionarioLoggato');
+
+    // Nasconde i pulsanti e sezioni riservate
+    document.getElementById('funzionari-btn').style.display = 'none';
+    document.getElementById('logout-btn').style.display = 'none';
+    document.getElementById('accesso-funzionari-btn').style.display = 'inline-block';
+
+    // Sezione funzionari (se esiste) viene nascosta
+    const funzionariSection = document.getElementById('funzionari');
+    if (funzionariSection) {
+      funzionariSection.style.display = 'none';
+    }
+
+    // Mostra la sezione 'home' o una sezione di default
+    mostraSezione('home');
+  }
+
+  // Quando carica la pagina, controlla se è loggato
+  window.addEventListener('DOMContentLoaded', () => {
+    const loggato = localStorage.getItem('funzionarioLoggato');
+    if (loggato === 'true') {
+      document.getElementById('funzionari-btn').style.display = 'inline-block';
+      document.getElementById('logout-btn').style.display = 'inline-block';
+      document.getElementById('accesso-funzionari-btn').style.display = 'none';
+    }
+  });
+</script>
+<script>
+  function vaiAHomeModificaDirigenti() {
+  // Mostra pagina Home
+  mostraSezione('home');
+
+  // Attendi che la pagina home sia visibile
+  setTimeout(() => {
+    const dirigentiSection = document.getElementById('sezione-dirigenti');
+    if (!dirigentiSection) return;
+
+    // Abilita la modifica
+    dirigentiSection.classList.add('modifica-attiva');
+    abilitaModificaDirigenti();
+  }, 100);
+}
+
+function abilitaModificaDirigenti() {
+  const dirigentiSection = document.getElementById('sezione-dirigenti');
+  const dirigenti = dirigentiSection.querySelectorAll('.dirigente');
+
+  dirigenti.forEach(dirigente => {
+    const img = dirigente.querySelector('.img-dirigente');
+    img.style.cursor = 'pointer';
+    img.onclick = () => {
+      const nuovoUrl = prompt("Inserisci URL nuova immagine:");
+      if (nuovoUrl) img.src = nuovoUrl;
+    };
+
+    const nome = dirigente.querySelector('.nome-dirigente');
+    nome.contentEditable = "true";
+    nome.style.border = "1px dashed #191970";
+    nome.style.padding = "3px";
+    nome.style.borderRadius = "3px";
+  });
+
+  document.getElementById('salva-dirigenti-btn').style.display = 'inline-block';
+
+  caricaModificheDirigenti();
+}
+
+function salvaModificheDirigenti() {
+  const dirigentiSection = document.getElementById('sezione-dirigenti');
+  const dirigenti = dirigentiSection.querySelectorAll('.dirigente');
+  let datiDaSalvare = [];
+
+  dirigenti.forEach(dirigente => {
+    const img = dirigente.querySelector('.img-dirigente').src;
+    const nome = dirigente.querySelector('.nome-dirigente').innerText.trim();
+    datiDaSalvare.push({ img, nome });
+
+    // Disabilita la modifica
+    const nomeElement = dirigente.querySelector('.nome-dirigente');
+    nomeElement.contentEditable = "false";
+    nomeElement.style.border = "none";
+    nomeElement.style.padding = "0";
+    
+    const imgElement = dirigente.querySelector('.img-dirigente');
+    imgElement.style.cursor = 'default';
+    imgElement.onclick = null;
+  });
+
+  localStorage.setItem('dirigentiModificati', JSON.stringify(datiDaSalvare));
+  document.getElementById('salva-dirigenti-btn').style.display = 'none';
+  alert('Modifiche salvate con successo!');
+  mostraSezione('funzionari'); // Torna alla sezione Funzionari dopo il salvataggio
+}
+
+function vaiAHomeModificaReparti() {
+  // Mostra pagina Home
+  mostraSezione('home');
+
+  // Attendi che la pagina home sia visibile
+  setTimeout(() => {
+    const repartiSection = document.querySelector('div > h2.titolo-sezione').parentElement.nextElementSibling;
+    if (!repartiSection) return;
+
+    // Abilita la modifica
+    repartiSection.classList.add('modifica-attiva');
+    abilitaModificaReparti();
+  }, 100);
+}
+
+function abilitaModificaReparti() {
+  const repartiElements = document.querySelectorAll('div > p[style*="margin-left: 20px;"]');
+  
+  repartiElements.forEach(element => {
+    element.contentEditable = "true";
+    element.style.border = "1px dashed #191970";
+    element.style.padding = "3px";
+    element.style.borderRadius = "3px";
+    element.style.backgroundColor = "#f0f0f0";
+  });
+
+  // Crea e mostra pulsante Salva
+  const saveButton = document.createElement('button');
+  saveButton.id = 'salva-reparti-btn';
+  saveButton.textContent = 'Salva Modifiche';
+  saveButton.style = `
+    background-color: #191970;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 20px auto;
+    display: block;
+  `;
+  saveButton.onclick = salvaModificheReparti;
+  
+  const repartiSection = document.querySelector('div > h2.titolo-sezione').parentElement.parentElement;
+  repartiSection.appendChild(saveButton);
+
+  caricaModificheReparti();
+}
+
+function salvaModificheReparti() {
+  const repartiElements = document.querySelectorAll('div > p[style*="margin-left: 20px;"]');
+  let datiDaSalvare = [];
+
+  repartiElements.forEach(element => {
+    datiDaSalvare.push(element.innerHTML);
+    
+    // Disabilita la modifica
+    element.contentEditable = "false";
+    element.style.border = "none";
+    element.style.padding = "0";
+    element.style.backgroundColor = "transparent";
+  });
+
+  localStorage.setItem('repartiModificati', JSON.stringify(datiDaSalvare));
+  document.getElementById('salva-reparti-btn').remove();
+  alert('Modifiche salvate con successo!');
+  mostraSezione('funzionari');
+}
+
+function caricaModificheReparti() {
+  const dati = localStorage.getItem('repartiModificati');
+  if (!dati) return;
+
+  const repartiModificati = JSON.parse(dati);
+  const repartiElements = document.querySelectorAll('div > p[style*="margin-left: 20px;"]');
+
+  repartiElements.forEach((element, idx) => {
+    if (repartiModificati[idx]) {
+      element.innerHTML = repartiModificati[idx];
+    }
+  });
+}
+
+function creaAccount() {
+  const codice = prompt("Inserisci il codice per creare un account Funzionari:");
+  const messaggio = document.getElementById('crea-account-messaggio');
+  
+  if (codice === "CreaAccountFunzionari2025") {
+    document.getElementById('crea-account-modal').style.display = 'flex';
+  } else {
+    messaggio.textContent = "Codice errato. Riprova.";
+    messaggio.style.color = "red";
+  }
+}
+
+function chiudiCreaAccountModal() {
+  document.getElementById('crea-account-modal').style.display = 'none';
+}
+
+function confermaCreaAccount() {
+  const username = document.getElementById('nuovo-utente').value;
+  const password = document.getElementById('nuova-password').value;
+  const qualifica = document.getElementById('qualifica').value;
+  const messaggio = document.getElementById('crea-account-modal-messaggio');
+
+  // Check if trying to create recovery account
+  if (username === "PP2025") {
+    messaggio.textContent = "Questo username è riservato per il sistema";
+    messaggio.style.color = "red";
+    return;
+  }
+
+  if (!username || !password || !qualifica) {
+    messaggio.textContent = "Compila tutti i campi!";
+    messaggio.style.color = "red";
+    return;
+  }
+
+  // Carica gli account esistenti dal localStorage
+  let accounts = [];
+  try {
+    const storedAccounts = localStorage.getItem('funzionariAccounts');
+    if (storedAccounts) {
+      accounts = JSON.parse(storedAccounts);
+      // Verifica che sia un array
+      if (!Array.isArray(accounts)) {
+        accounts = [];
+      }
+    }
+  } catch (e) {
+    console.error("Errore nel caricamento degli account:", e);
+    accounts = [];
+  }
+  
+  // Verifica se l'username esiste già
+  if (accounts.some(acc => acc.username.toLowerCase() === username.toLowerCase())) {
+    messaggio.textContent = "Username già esistente!";
+    messaggio.style.color = "red";
+    return;
+  }
+
+  // Aggiungi il nuovo account mantenendo quelli esistenti
+  const newAccount = {
+    username,
+    password,
+    qualifica
+  };
+  
+  accounts.push(newAccount);
+
+  try {
+    localStorage.setItem('funzionariAccounts', JSON.stringify(accounts));
+    messaggio.textContent = "Account creato con successo!";
+    messaggio.style.color = "green";
+    
+    setTimeout(() => {
+      chiudiCreaAccountModal();
+      const messaggio = document.getElementById('crea-account-messaggio');
+      messaggio.textContent = "Account creato con successo!";
+      messaggio.style.color = "green";
+      
+      // Pulisci i campi del form
+      document.getElementById('nuovo-utente').value = '';
+      document.getElementById('nuova-password').value = '';
+      document.getElementById('qualifica').value = '';
+      
+      // Nascondi il messaggio dopo 5 secondi
+      setTimeout(() => {
+        messaggio.textContent = '';
+      }, 5000);
+    }, 1500);
+  } catch (e) {
+    console.error("Errore nel salvataggio dell'account:", e);
+    messaggio.textContent = "Errore nel salvataggio!";
+    messaggio.style.color = "red";
+  }
+}
+
+function eliminaAccount() {
+  const codice = prompt("Inserisci il codice per eliminare un account Funzionari:");
+  const messaggio = document.getElementById('crea-account-messaggio');
+  
+  if (codice === "EliminaAccountFunzionari2025") {
+    // Create modal
+    const modal = document.createElement('div');
+    modal.style.position = 'fixed';
+    modal.style.top = '0';
+    modal.style.left = '0';
+    modal.style.width = '100vw';
+    modal.style.height = '100vh';
+    modal.style.backgroundColor = 'rgba(0,0,0,0.6)';
+    modal.style.display = 'flex';
+    modal.style.justifyContent = 'center';
+    modal.style.alignItems = 'center';
+    modal.style.zIndex = '9999';
+    
+    // Modal content
+    const modalContent = document.createElement('div');
+    modalContent.style.backgroundColor = 'white';
+    modalContent.style.padding = '30px';
+    modalContent.style.borderRadius = '10px';
+    modalContent.style.width = '400px';
+    modalContent.style.maxHeight = '80vh';
+    modalContent.style.overflowY = 'auto';
+    
+    // Close button (top right)
+    const closeBtn = document.createElement('span');
+    closeBtn.innerHTML = '&times;';
+    closeBtn.style.position = 'absolute';
+    closeBtn.style.top = '10px';
+    closeBtn.style.right = '15px';
+    closeBtn.style.cursor = 'pointer';
+    closeBtn.style.fontSize = '20px';
+    closeBtn.style.fontWeight = 'bold';
+    closeBtn.style.color = '#191970';
+    closeBtn.onclick = () => {
+      modal.remove();
+      document.getElementById('crea-account-messaggio').textContent = '';
+    };
+
+    // Close button (bottom)
+    const closeBottomBtn = document.createElement('button');
+    closeBottomBtn.textContent = 'Chiudi';
+    closeBottomBtn.style.marginTop = '20px';
+    closeBottomBtn.style.backgroundColor = '#191970';
+    closeBottomBtn.style.color = 'white';
+    closeBottomBtn.style.border = 'none';
+    closeBottomBtn.style.padding = '10px 20px';
+    closeBottomBtn.style.borderRadius = '5px';
+    closeBottomBtn.style.cursor = 'pointer';
+    closeBottomBtn.style.fontWeight = 'bold';
+    closeBottomBtn.style.width = '100%';
+    closeBottomBtn.onclick = () => {
+      modal.remove();
+      document.getElementById('crea-account-messaggio').textContent = '';
+    };
+    
+    // Title
+    const title = document.createElement('h2');
+    title.textContent = 'Elimina Account';
+    title.style.color = '#191970';
+    title.style.marginBottom = '20px';
+    title.style.textAlign = 'center';
+    
+    // Get accounts
+    const accounts = JSON.parse(localStorage.getItem('funzionariAccounts') || '[]');
+    
+    if (accounts.length === 0) {
+      const noAccounts = document.createElement('p');
+      noAccounts.textContent = 'Nessun account trovato';
+      noAccounts.style.textAlign = 'center';
+      noAccounts.style.color = 'gray';
+      modalContent.appendChild(noAccounts);
+    } else {
+      accounts.forEach(account => {
+        const accountDiv = document.createElement('div');
+        accountDiv.style.display = 'flex';
+        accountDiv.style.justifyContent = 'space-between';
+        accountDiv.style.alignItems = 'center';
+        accountDiv.style.marginBottom = '10px';
+        accountDiv.style.padding = '10px';
+        accountDiv.style.backgroundColor = '#f5f5f5';
+        accountDiv.style.borderRadius = '5px';
+        
+        const accountInfo = document.createElement('div');
+        accountInfo.innerHTML = `<strong>${account.username}</strong> (${account.qualifica})`;
+        
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = 'X';
+        deleteBtn.style.backgroundColor = '#c0392b';
+        deleteBtn.style.color = 'white';
+        deleteBtn.style.border = 'none';
+        deleteBtn.style.borderRadius = '50%';
+        deleteBtn.style.width = '25px';
+        deleteBtn.style.height = '25px';
+        deleteBtn.style.cursor = 'pointer';
+        deleteBtn.style.fontWeight = 'bold';
+        deleteBtn.onclick = () => {
+          // Prevent deleting recovery account
+          if (account.username === "PP2025") {
+            alert("Non puoi eliminare l'account di recupero del sistema");
+            return;
+          }
+          
+          if (confirm(`Sei sicuro di voler eliminare l'account ${account.username}?`)) {
+            // Remove account
+            const updatedAccounts = accounts.filter(acc => acc.username !== account.username);
+            localStorage.setItem('funzionariAccounts', JSON.stringify(updatedAccounts));
+            
+            // Update UI
+            accountDiv.remove();
+            messaggio.textContent = `Account ${account.username} eliminato con successo!`;
+            messaggio.style.color = 'green';
+            
+            setTimeout(() => {
+              messaggio.textContent = '';
+            }, 5000);
+            
+            // Close modal if no accounts left
+            if (updatedAccounts.length === 0) {
+              modal.remove();
+            }
+          }
+        };
+        
+        accountDiv.appendChild(accountInfo);
+        accountDiv.appendChild(deleteBtn);
+        modalContent.appendChild(accountDiv);
+      });
+    }
+    
+    modalContent.appendChild(closeBtn);
+    modalContent.appendChild(title);
+    
+    if (accounts.length > 0) {
+      modalContent.appendChild(closeBottomBtn);
+    }
+    modal.appendChild(modalContent);
+    document.body.appendChild(modal);
+  } else {
+    messaggio.textContent = "Codice errato. Riprova.";
+    messaggio.style.color = "red";
+  }
+}
+
+function apriNewsModal() {
+  document.getElementById("news-modal").style.display = "flex";
+}
+
+function chiudiNewsModal() {
+  document.getElementById("news-modal").style.display = "none";
+}
+
+function salvaNews() {
+  const titolo = document.getElementById("titolo-news").value;
+  const testo = document.getElementById("testo-news").value;
+  const immagine = document.getElementById("immagine-news").value;
+  
+  if (!titolo || !testo) {
+    alert("Inserisci almeno titolo e testo per la news!");
+    return;
+  }
+
+  // Save to localStorage
+  const news = JSON.parse(localStorage.getItem('pp-news') || '[]');
+  news.unshift({ 
+    titolo,
+    testo,
+    immagine,
+    data: new Date().toLocaleDateString('it-IT'),
+    id: Date.now() // Unique ID for deletion
+  });
+  localStorage.setItem('pp-news', JSON.stringify(news));
+
+  // Update news section
+  aggiornaSezioneNews();
+  
+  chiudiNewsModal();
+  mostraSezione('news');
+}
+
+function aggiornaSezioneNews() {
+  const newsSection = document.getElementById('news');
+  const news = JSON.parse(localStorage.getItem('pp-news') || '[]');
+  
+  let html = `
+    <div style="display: flex; justify-content: left;">
+      <h2 class="titolo-sezione">Notizie del Corpo</h2>
+    </div>
+    <div style="display: flex; justify-content: left; margin-left: 20px; margin-bottom: 30px;">
+      <p>In questo canale verranno pubblicate tutte le ultime notizie del corpo, come promozioni importanti, eventi o dichiarazioni.</p>
+    </div>
+  `;
+
+  if (news.length === 0) {
+    html += `
+      <div style="
+        background-color: #f8f9fa;
+        border-left: 4px solid #191970;
+        padding: 20px;
+        margin: 20px;
+        border-radius: 0 8px 8px 0;
+      ">
+        <p style="color: #6c757d; text-align: center; margin: 0;">Nessuna notizia al momento disponibile</p>
+      </div>
+    `;
+  } else {
+    news.forEach(item => {
+      html += `
+        <div style="
+          margin: 25px auto;
+          max-width: 800px;
+          background: white;
+          border-radius: 10px;
+          box-shadow: 0 4px 15px rgba(25, 25, 112, 0.1);
+          overflow: hidden;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        " data-id="${item.id}" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 20px rgba(25, 25, 112, 0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(25, 25, 112, 0.1)'">
+          <div style="
+            background: linear-gradient(90deg, #191970, #2e3a99);
+            height: 5px;
+            width: 100%;
+          "></div>
+          
+          <div style="padding: 25px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+              <h3 style="
+                color: #191970;
+                margin: 0;
+                font-size: 22px;
+                font-weight: 600;
+              ">${item.titolo}</h3>
+              
+              <span style="
+                color: #5a6bdc;
+                font-size: 14px;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+              ">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#5a6bdc" style="margin-right: 5px;">
+                  <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 12H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm-8 4H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/>
+                </svg>
+                ${item.data}
+              </span>
+            </div>
+            
+            ${item.immagine ? `
+            <div style="
+              margin: 15px 0;
+              border-radius: 8px;
+              overflow: hidden;
+              box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            ">
+              <img src="${item.immagine}" style="
+                width: 100%;
+                height: auto;
+                max-height: 400px;
+                object-fit: cover;
+                display: block;
+              ">
+            </div>` : ''}
+            
+            <div style="
+              background-color: #f8f9ff;
+              padding: 20px;
+              border-radius: 8px;
+              margin-top: 15px;
+              border-left: 4px solid #5a6bdc;
+            ">
+              <p style="
+                color: #333;
+                line-height: 1.6;
+                margin: 0;
+                white-space: pre-wrap;
+              ">${item.testo}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  newsSection.innerHTML = html;
+}
+
+function modificaConcorsi() {
+  mostraSezione('concorsi');
+  resettaFormConcorso();
+  document.getElementById("concorsi-modal").style.display = "flex";
+}
+
+function salvaConcorso() {
+  const titolo = document.getElementById("titolo-concorso").value;
+  const descrizione = document.getElementById("descrizione-concorso").value;
+  const link = document.getElementById("link-concorso").value;
+  const immagine = document.getElementById("immagine-concorso").value;
+  
+  if (!titolo || !descrizione || !link) {
+    alert("Inserisci almeno titolo, descrizione e link per il concorso!");
+    return;
+  }
+
+  // Save to localStorage
+  const concorsi = JSON.parse(localStorage.getItem('pp-concorsi') || '[]');
+  concorsi.unshift({ 
+    titolo,
+    descrizione,
+    link,
+    immagine,
+    data: new Date().toLocaleDateString('it-IT'),
+    id: Date.now() // Unique ID for deletion
+  });
+  localStorage.setItem('pp-concorsi', JSON.stringify(concorsi));
+
+  // Clear form fields
+  document.getElementById("titolo-concorso").value = '';
+  document.getElementById("descrizione-concorso").value = '';
+  document.getElementById("link-concorso").value = '';
+  document.getElementById("immagine-concorso").value = '';
+
+  // Update concorsi section
+  aggiornaSezioneConcorsi();
+  
+  chiudiConcorsiModal();
+  mostraSezione('concorsi');
+  
+  // Show success message
+  alert("Concorso pubblicato con successo!");
+}
+
+function espandiConcorso(element) {
+  const details = element.querySelector('.concorso-details');
+  const isExpanded = details.style.display === 'block';
+  
+  // Collapse all other concorsi first
+  document.querySelectorAll('.concorso-card').forEach(card => {
+    if (card !== element) {
+      card.querySelector('.concorso-details').style.display = 'none';
+      card.style.maxWidth = '400px';
+    }
+  });
+  
+  // Toggle current concorso
+  details.style.display = isExpanded ? 'none' : 'block';
+  element.style.maxWidth = isExpanded ? '400px' : '600px';
+}
+
+// Carica lo stato del concorso dal localStorage
+function caricaStatoConcorso() {
+  const stato = localStorage.getItem('pp-concorso-stato') || 'inattivo';
+  const elementoStato = document.getElementById('stato-concorso-value');
+  
+  if (stato === 'attivo') {
+    elementoStato.textContent = 'Attivo';
+    elementoStato.className = 'stato-value stato-attivo';
+  } else {
+    elementoStato.textContent = 'Non Attivo';
+    elementoStato.className = 'stato-value stato-inattivo';
+  }
+}
+
+// Mostra/nascondi pulsante modifica stato in base al login
+function aggiornaPulsanteStato() {
+  const loggato = localStorage.getItem('utenteLoggato') === 'true';
+  const btnModifica = document.getElementById('btn-modifica-stato');
+  
+  if (btnModifica) {
+    btnModifica.style.display = loggato ? 'inline-block' : 'none';
+  }
+}
+
+// Modifica lo stato del concorso
+function modificaStatoConcorso() {
+  const statoAttuale = localStorage.getItem('pp-concorso-stato') || 'inattivo';
+  const nuovoStato = statoAttuale === 'attivo' ? 'inattivo' : 'attivo';
+  
+  localStorage.setItem('pp-concorso-stato', nuovoStato);
+  caricaStatoConcorso();
+  alert(`Stato concorso modificato in: ${nuovoStato === 'attivo' ? 'ATTIVO' : 'NON ATTIVO'}`);
+}
+
+function aggiornaSezioneConcorsi() {
+  const concorsiSection = document.getElementById('concorsi');
+  const concorsi = JSON.parse(localStorage.getItem('pp-concorsi') || '[]');
+  
+  // Se non ci sono concorsi, mostra solo il messaggio
+  if (concorsi.length === 0) {
+    concorsiSection.innerHTML = `
+      <div style="display: flex; justify-content: center;">
+        <h2 class="titolo-sezione">Concorsi Pubblici</h2>
+      </div>
+      <p style="text-align: center;">
+        In questa pagina verranno pubblicati i concorsi pubblici per entrare come Allievo Agente all'interno del Corpo della Pol. Pen. di Naples, Italy.
+      </p>
+      <p style="color: gray; text-align: center; margin-top: 20px;">Nessun concorso attivo al momento</p>
+    `;
+    return;
+  }
+  
+  let html = `
+    <div style="display: flex; justify-content: center;">
+      <h2 class="titolo-sezione">Concorsi Pubblici</h2>
+    </div>
+    <p style="text-align: center;">
+      In questa pagina verranno pubblicati i concorsi pubblici per entrare come Allievo Agente all'interno del Corpo della Pol. Pen. di Naples, Italy.
+    </p>
+  `;
+
+  if (concorsi.length === 0) {
+    html += `<p style="color: gray; text-align: center; margin-top: 20px;">Nessun concorso attivo al momento</p>`;
+  } else {
+    concorsi.forEach(item => {
+      html += `
+        <div class="concorso-card" data-id="${item.id}" onclick="espandiConcorso(this)" style="
+          margin: 25px auto;
+          padding: 25px;
+          border: none;
+          border-radius: 12px;
+          text-align: center;
+          max-width: 600px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          background: linear-gradient(145deg, #f0f4ff, #ffffff);
+          box-shadow: 0 6px 15px rgba(25, 25, 112, 0.15);
+          position: relative;
+          overflow: hidden;
+        ">
+          <div style="
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #191970, #2e3a99);
+          "></div>
+          <h3 style="
+            color: #191970; 
+            margin-bottom: 10px;
+            font-size: 22px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 8px;
+          ">
+            ${item.titolo}
+            <span style="
+              position: absolute;
+              bottom: 0;
+              left: 50%;
+              transform: translateX(-50%);
+              width: 50px;
+              height: 3px;
+              background: linear-gradient(90deg, #191970, #2e3a99);
+              border-radius: 3px;
+            "></span>
+          </h3>
+          <p style="
+            color: #5a6bdc;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+          ">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#5a6bdc" style="vertical-align: middle; margin-right: 5px;">
+              <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 12H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm-8 4H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/>
+            </svg>
+            ${item.data}
+          </p>
+          ${item.immagine ? `
+          <div style="
+            margin: 15px auto;
+            max-width: 100%;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+          ">
+            <img src="${item.immagine}" style="
+              width: 100%;
+              height: auto;
+              max-height: 250px;
+              object-fit: cover;
+              transition: transform 0.3s ease;
+            ">
+          </div>` : ''}
+          <div class="concorso-details" style="display: none; margin-top: 20px;">
+            <div style="
+              background-color: #f8faff;
+              padding: 20px;
+              border-radius: 10px;
+              margin-bottom: 20px;
+              border-left: 4px solid #5a6bdc;
+            ">
+              <p style="
+                text-align: left;
+                color: #444;
+                line-height: 1.6;
+                font-size: 15px;
+                white-space: pre-wrap;
+                word-wrap: break-word;
+              ">${item.descrizione}</p>
+            </div>
+            <a href="${item.link}" target="_blank" style="
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              background: linear-gradient(135deg, #191970, #2e3a99);
+              color: white;
+              padding: 12px 25px;
+              border-radius: 30px;
+              text-decoration: none;
+              margin-top: 15px;
+              font-weight: bold;
+              transition: all 0.3s;
+              box-shadow: 0 4px 8px rgba(25, 25, 112, 0.2);
+              position: relative;
+              overflow: hidden;
+            " 
+            onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(25, 25, 112, 0.3)'" 
+            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 8px rgba(25, 25, 112, 0.2)'">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white" style="margin-right: 8px;">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+              Partecipa al Concorso
+            </a>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  // Add procedure section
+  html += `
+    <div style="display: flex; justify-content: center; margin-top: 10px;">
+      <h3 style="text-align: center;">Procedure di partecipazione</h3>
+    </div>
+    <div style="
+      background-color: #5a6bdc;
+      margin: 30px;   
+      border: Solid #191970;             
+      padding: 20px;
+      border-radius: 12px;
+      color: white;
+      height: 160px;
+    ">
+      <p><b>1. Scegliere il Concorso da fare:</b>
+        Scegliere il concorso alla quale si vuole partecipare e aprirlo.
+      </p>
+      <p><b>2. Svolgere il Concorso:</b>
+        Compilare il concorso rispondendo a tutte le domande di esso.
+      </p>
+      <p><b>3. Controllare lo stato della candidatura:</b>
+        Controllare il proprio avanzamento nel tracker.
+      </p>
+    </div>
+  `;
+
+  // Add concorsi button
+  html += `
+  `;
+
+  concorsiSection.innerHTML = html;
+}
+
+function modificaConcorsoAttivo() {
+  // Mostra la sezione concorsi
+  mostraSezione('concorsi');
+  
+  // Ottieni tutti i concorsi esistenti
+  const concorsi = JSON.parse(localStorage.getItem('pp-concorsi') || '[]');
+  
+  if (concorsi.length === 0) {
+    alert("Nessun concorso da modificare!");
+    return;
+  }
+  
+  // Aggiungi pulsanti modifica a ogni concorso
+  const concorsiElements = document.querySelectorAll('.concorso-card');
+  concorsiElements.forEach((element, index) => {
+    const editBtn = document.createElement('button');
+    editBtn.textContent = 'Modifica';
+    editBtn.style.backgroundColor = '#3498db';
+    editBtn.style.color = 'white';
+    editBtn.style.border = 'none';
+    editBtn.style.padding = '5px 10px';
+    editBtn.style.borderRadius = '3px';
+    editBtn.style.cursor = 'pointer';
+    editBtn.style.marginTop = '10px';
+    editBtn.style.marginRight = '5px';
+    editBtn.onclick = function() {
+      apriModificaConcorsoModal(concorsi[index]);
+    };
+    element.appendChild(editBtn);
+  });
+}
+
+function apriModificaConcorsoModal(concorso) {
+  const modal = document.getElementById("concorsi-modal");
+  
+  // Popola il form con i dati esistenti
+  document.getElementById("titolo-concorso").value = concorso.titolo;
+  document.getElementById("link-concorso").value = concorso.link;
+  document.getElementById("immagine-concorso").value = concorso.immagine || '';
+  document.getElementById("descrizione-concorso").value = concorso.descrizione;
+  
+  // Cambia il testo del pulsante
+  const saveBtn = modal.querySelector('button');
+  saveBtn.textContent = 'Salva Modifiche';
+  saveBtn.onclick = function() {
+    salvaModificheConcorso(concorso.id);
+  };
+  
+  modal.style.display = "flex";
+}
+
+function resettaFormConcorso() {
+  document.getElementById("titolo-concorso").value = '';
+  document.getElementById("descrizione-concorso").value = '';
+  document.getElementById("link-concorso").value = '';
+  document.getElementById("immagine-concorso").value = '';
+  
+  const saveBtn = document.querySelector('#concorsi-modal button');
+  saveBtn.textContent = 'Pubblica Concorso';
+  saveBtn.onclick = salvaConcorso;
+}
+
+function salvaModificheConcorso(id) {
+  const titolo = document.getElementById("titolo-concorso").value;
+  const descrizione = document.getElementById("descrizione-concorso").value;
+  const link = document.getElementById("link-concorso").value;
+  const immagine = document.getElementById("immagine-concorso").value;
+  
+  if (!titolo || !descrizione || !link) {
+    alert("Inserisci almeno titolo, descrizione e link per il concorso!");
+    return;
+  }
+
+  // Aggiorna il concorso esistente
+  const concorsi = JSON.parse(localStorage.getItem('pp-concorsi') || '[]');
+  const concorsoIndex = concorsi.findIndex(item => item.id === id);
+  
+  if (concorsoIndex !== -1) {
+    concorsi[concorsoIndex] = {
+      ...concorsi[concorsoIndex],
+      titolo,
+      descrizione,
+      link,
+      immagine
+    };
+    
+    localStorage.setItem('pp-concorsi', JSON.stringify(concorsi));
+    aggiornaSezioneConcorsi();
+    chiudiConcorsiModal();
+    resettaFormConcorso();
+    alert("Concorso modificato con successo!");
+  }
+}
+
+function eliminaConcorsi() {
+  // Show concorsi section
+  mostraSezione('concorsi');
+  
+  // Get all concorsi elements
+  const concorsiElements = document.querySelectorAll('.concorso-card');
+  
+  if (concorsiElements.length === 0) {
+    alert("Nessun concorso da eliminare!");
+    return;
+  }
+  
+  // Add delete buttons to each concorso
+  concorsiElements.forEach(element => {
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = 'Elimina';
+    deleteBtn.style.backgroundColor = '#c0392b';
+    deleteBtn.style.color = 'white';
+    deleteBtn.style.border = 'none';
+    deleteBtn.style.padding = '5px 10px';
+    deleteBtn.style.borderRadius = '3px';
+    deleteBtn.style.cursor = 'pointer';
+    deleteBtn.style.marginTop = '10px';
+    deleteBtn.onclick = function() {
+      if (confirm("Sei sicuro di voler eliminare questo concorso?")) {
+        const id = parseInt(element.getAttribute('data-id'));
+        const concorsi = JSON.parse(localStorage.getItem('pp-concorsi') || '[]');
+        const updatedConcorsi = concorsi.filter(item => item.id !== id);
+        localStorage.setItem('pp-concorsi', JSON.stringify(updatedConcorsi));
+        element.remove();
+      }
+    };
+    element.appendChild(deleteBtn);
+  });
+}
+
+function eliminaNews() {
+  // Show news section
+  mostraSezione('news');
+  
+  // Get all news elements
+  const newsElements = document.querySelectorAll('#news > div[data-id]');
+  
+  if (newsElements.length === 0) {
+    alert("Nessuna news da eliminare!");
+    return;
+  }
+  
+  // Add delete buttons to each news
+  newsElements.forEach(element => {
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = 'Elimina';
+    deleteBtn.style.backgroundColor = '#c0392b';
+    deleteBtn.style.color = 'white';
+    deleteBtn.style.border = 'none';
+    deleteBtn.style.padding = '5px 10px';
+    deleteBtn.style.borderRadius = '3px';
+    deleteBtn.style.cursor = 'pointer';
+    deleteBtn.style.marginTop = '10px';
+    deleteBtn.onclick = function() {
+      if (confirm("Sei sicuro di voler eliminare questa news?")) {
+        const id = parseInt(element.getAttribute('data-id'));
+        const news = JSON.parse(localStorage.getItem('pp-news') || '[]');
+        const updatedNews = news.filter(item => item.id !== id);
+        localStorage.setItem('pp-news', JSON.stringify(updatedNews));
+        element.remove();
+      }
+    };
+    element.appendChild(deleteBtn);
+  });
+}
+
+function caricaModificheDirigenti() {
+  const dati = localStorage.getItem('dirigentiModificati');
+  if (!dati) return;
+
+  const dirigentiModificati = JSON.parse(dati);
+  const dirigentiSection = document.getElementById('sezione-dirigenti');
+  const dirigenti = dirigentiSection.querySelectorAll('.dirigente');
+
+  dirigenti.forEach((dirigente, idx) => {
+    if (dirigentiModificati[idx]) {
+      dirigente.querySelector('.img-dirigente').src = dirigentiModificati[idx].img;
+      dirigente.querySelector('.nome-dirigente').innerText = dirigentiModificati[idx].nome;
+    }
+  });
+}
+  window.addEventListener('load', () => {
+    // Inizializza lo stato del concorso se non esiste
+    if (!localStorage.getItem('pp-concorso-stato')) {
+      localStorage.setItem('pp-concorso-stato', 'inattivo');
+    }
+    
+    caricaStatoConcorso();
+    aggiornaPulsanteStato();
+    // Verifica e inizializza gli account se non esistono
+    if (!localStorage.getItem('funzionariAccounts')) {
+      localStorage.setItem('funzionariAccounts', JSON.stringify([]));
+    }
+    
+    // Carica e mostra i concorsi esistenti
+    const concorsi = JSON.parse(localStorage.getItem('pp-concorsi') || '[]');
+    if (concorsi.length > 0) {
+      aggiornaSezioneConcorsi();
+    } else {
+      document.getElementById('concorsi').innerHTML = `
+        <div style="display: flex; justify-content: center;">
+          <h2 class="titolo-sezione">Concorsi Pubblici</h2>
+        </div>
+        <p style="text-align: center;">
+          In questa pagina verranno pubblicati i concorsi pubblici per entrare come Allievo Agente all'interno del Corpo della Pol. Pen. di Naples, Italy.
+        </p>
+        <p style="color: gray; text-align: center; margin-top: 20px;">Nessun concorso attivo al momento</p>
+      `;
+    }
+    
+    aggiornaSezioneNews();
+    caricaModificheDirigenti();
+    
+    // Create recovery account if it doesn't exist
+    const accounts = JSON.parse(localStorage.getItem('funzionariAccounts') || '[]');
+    const recoveryAccountExists = accounts.some(acc => acc.username === "PP2025");
+    
+    if (!recoveryAccountExists) {
+      accounts.push({
+        username: "PP2025",
+        password: "PswRecupero",
+        qualifica: "Account di Recupero"
+      });
+      localStorage.setItem('funzionariAccounts', JSON.stringify(accounts));
+    }
+  });
+
+  </script>
+
+</body>
+</html>
+  
